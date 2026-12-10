@@ -1,0 +1,121 @@
+:root {
+  --bg: #000000;
+  --fg: #00ff66;      /* phosphor green */
+  --dim: #008844;
+  --amber: #ffb000;
+  --err: #ff4444;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Courier New", "Lucida Console", monospace;
+  font-size: 16px;
+  line-height: 1.4;
+  min-height: 100vh;
+}
+
+a { color: var(--fg); text-decoration: underline; }
+a:hover { background: var(--fg); color: var(--bg); }
+
+header, footer, main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+
+header {
+  border-bottom: 1px solid var(--dim);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  color: var(--amber);
+  text-shadow: 0 0 6px var(--amber);
+}
+
+nav a { margin-left: 12px; }
+
+main { padding-top: 24px; }
+
+h1, h2, h3 { color: var(--fg); text-shadow: 0 0 6px var(--fg); }
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 520px;
+}
+
+.form.inline { flex-direction: row; align-items: center; max-width: none; }
+
+.form label { display: flex; flex-direction: column; gap: 4px; }
+
+input, textarea, button {
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--fg);
+  font-family: inherit;
+  font-size: inherit;
+  padding: 6px 8px;
+  outline: none;
+}
+
+input:focus, textarea:focus { box-shadow: 0 0 6px var(--fg); }
+
+button {
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+button:hover { background: var(--fg); color: var(--bg); }
+
+.flash { border: 1px dashed var(--dim); padding: 8px 12px; margin-bottom: 16px; }
+
+.list { list-style: none; padding-left: 0; }
+.list li { padding: 6px 0; border-bottom: 1px dashed var(--dim); }
+.meta { color: var(--dim); font-size: 0.85em; }
+.hint { color: var(--dim); }
+.body { white-space: pre-wrap; border-left: 2px solid var(--dim); padding-left: 12px; }
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+}
+.grid th, .grid td {
+  border-bottom: 1px dashed var(--dim);
+  padding: 6px 8px;
+  text-align: left;
+  font-size: 0.95em;
+}
+.grid th { color: var(--amber); }
+
+footer {
+  border-top: 1px solid var(--dim);
+  margin-top: 40px;
+  color: var(--dim);
+  font-size: 0.85em;
+}
+
+/* CRT scanline overlay */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 255, 102, 0.04) 0px,
+    rgba(0, 255, 102, 0.04) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 9999;
+}

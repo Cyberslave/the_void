@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<h2>&gt; {{ post.title }}</h2>
+<p class="meta">— {{ post.username }} @ {{ post.created_at }}</p>
+<pre class="body">{{ post.body }}</pre>
+
+<h3>&gt; REPLIES</h3>
+{% if replies %}
+  <ul class="list">
+    {% for r in replies %}
+      <li>
+        <span class="meta">— {{ r.username }} @ {{ r.created_at }}</span>
+        <pre class="body">{{ r.body }}</pre>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="hint">No replies yet.</p>
+{% endif %}
+
+<h3>&gt; REPLY</h3>
+<form method="post" class="form">
+  <label>MESSAGE <textarea name="body" rows="5" required></textarea></label>
+  <button type="submit">SEND</button>
+</form>
+{% endblock %}

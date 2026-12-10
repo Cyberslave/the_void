@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<h2>&gt; LOGIN</h2>
+<form method="post" class="form">
+  <label>USERNAME <input name="username" autofocus required></label>
+  <label>PASSWORD <input name="password" type="password" required></label>
+  <button type="submit">ENTER</button>
+</form>
+<p class="hint">No account? <a href="{{ url_for('register') }}">REGISTER</a></p>
+{% endblock %}
